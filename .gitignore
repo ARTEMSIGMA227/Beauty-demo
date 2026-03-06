@@ -1,0 +1,5 @@
+.env
+config.json
+railway.toml
+*.pyc
+__pycache__/
