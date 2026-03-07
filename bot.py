@@ -47,7 +47,8 @@ async def start(message: types.Message):
 
 @dp.message(lambda m: m.text == "💰 Прайс")
 async def prices(message: types.Message):
-    await message.answer(PRICES_TEXT)
+    text = PRICES_TEXT.replace("\\n", "\n")
+    await message.answer(text)
 
 @dp.message(lambda m: m.text == "📸 Портфолио")
 async def portfolio(message: types.Message):
