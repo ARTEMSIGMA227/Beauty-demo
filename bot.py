@@ -12,7 +12,11 @@ BOT_TOKEN = os.getenv("BOT_TOKEN")
 ADMIN_ID = int(os.getenv("ADMIN_ID", "0"))
 WEBHOOK_SECRET = os.getenv("WEBHOOK_SECRET")
 WEBHOOK_URL = os.getenv("RENDER_EXTERNAL_URL") or os.getenv("WEBHOOK_URL")
+
+WELCOME_TEXT = os.getenv("WELCOME_TEXT", "Привет! 👋 Я помогу записаться к мастеру.\nВыбери что тебя интересует:")
+PRICES_TEXT = os.getenv("PRICES_TEXT", "Прайс не настроен")
 PORTFOLIO_URL = os.getenv("PORTFOLIO_URL", "")
+MASTER_USERNAME = os.getenv("MASTER_USERNAME", "@мастер")
 
 if not BOT_TOKEN:
     raise ValueError("Ошибка: BOT_TOKEN не задан!")
@@ -23,14 +27,6 @@ if not WEBHOOK_SECRET:
 
 WEBHOOK_PATH = "/webhook"
 PORT = int(os.getenv("PORT", "8080"))
-
-WELCOME_TEXT = "Привет! 👋 Я помогу записаться к мастеру.\nВыбери что тебя интересует:"
-PRICES_TEXT = (
-    "💅 Прайс-лист:\n\n"
-    "• Коррекция бровей — 1500 руб (60 мин)\n"
-    "• Ламинирование — 2500 руб (90 мин)\n"
-    "• Окрашивание — 1200 руб (45 мин)"
-)
 
 bot = Bot(token=BOT_TOKEN)
 dp = Dispatcher()
@@ -59,7 +55,7 @@ async def portfolio(message: types.Message):
 
 @dp.message(lambda m: m.text == "📞 Связаться с мастером")
 async def contact(message: types.Message):
-    await message.answer("Напишите нам напрямую: @beauty_booking_dem_bot")
+    await message.answer(f"Напишите напрямую: {MASTER_USERNAME}")
 
 @dp.message(lambda m: m.text == "📅 Записаться")
 async def booking(message: types.Message):
@@ -96,7 +92,7 @@ async def on_startup(app):
     print(f"Webhook установлен: {WEBHOOK_URL}{WEBHOOK_PATH}")
 
 async def on_shutdown(app):
-    await bot.delete_webhook()
+    pass
 
 def main():
     app = web.Application()
